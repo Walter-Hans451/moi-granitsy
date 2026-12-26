@@ -1,0 +1,13 @@
+const E=require('./engine.js'),assert=require('node:assert/strict'),w=require('./world.json');const d=E.day, r={mode:'rolling',cap:90,window:180,single:30};
+assert.equal(E.forecast([],r,'CN',d('2026-01-01')),30);
+assert.equal(E.forecast([{id:'a',country:'CN',in:'2026-01-01',out:'2026-01-30'},{id:'b',country:'CN',in:'2026-02-01',out:'2026-03-02'},{id:'c',country:'CN',in:'2026-03-03',out:'2026-04-01'}],r,'CN',d('2026-04-02')),0);
+assert.equal(E.used(E.days([{country:'DE',in:'2026-01-01',out:'2026-01-10'},{country:'FR',in:'2026-01-10',out:'2026-01-20'}],'SCH',d('2026-01-20')),r,d('2026-01-20')),20);
+assert.equal(E.forecast([],r,'CN',d('2026-02-01'),{id:'v',country:'CN',start:'2026-01-01',end:'2026-02-05',days:4,entries:1}),4);
+assert.equal(E.forecast([{id:'t',country:'CN',in:'2026-01-02',out:'2026-01-03',visa:'v'}],r,'CN',d('2026-02-01'),{id:'v',country:'CN',start:'2026-01-01',end:'2026-02-05',days:4,entries:1}),0);
+assert.equal(E.forecast([], {mode:'none',single:0},'RU',d('2026-01-01')),null);
+assert(E.locate(w,116.4,39.9).includes('CN'));assert(E.locate(w,13.4,52.5).includes('DE'));assert(E.locate(w,71.43,51.13).includes('KZ'));assert(E.locate(w,37.62,55.75).includes('RU'));
+assert(Number.isNaN(d('2026-02-30')));
+assert.equal(E.used(E.days([{country:'RU',in:'2025-12-30',out:'2026-01-03'}],'RU',d('2026-01-03')),{mode:'year'},d('2026-01-03')),3);
+assert.equal(E.forecast([{id:'active',country:'CN',in:'2026-02-01',out:''}],r,'CN',d('2026-03-01'),null,null,d('2026-02-10')),30);
+assert.equal(E.visaUsage([{id:'1',country:'DE',in:'2026-01-01',out:'2026-01-10',visa:'v'},{id:'2',country:'FR',in:'2026-01-10',out:'2026-01-20',visa:'v'}],{id:'v',start:'2026-01-01',end:'2026-12-30'},d('2026-01-20')).entries,1);
+console.log('14 calculation and map checks passed');
